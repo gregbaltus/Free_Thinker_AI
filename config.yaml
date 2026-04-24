@@ -1,0 +1,32 @@
+# ── Provider ──────────────────────────────────────────────────────────────────
+# Choose: "openwebui" or "openai"
+provider: openai
+
+openwebui:
+  base_url: "https://chat.ai-labs.helmo.be/api"   # must end with /api (no trailing /chat/completions)
+  api_key: "${OPENWEBUI_API_KEY}"
+  model: "gpt-oss:120b"
+
+openai:
+  api_key: "${OPENAI_API_KEY}"
+  model: "gpt-4o"
+
+# ── Agent behaviour ───────────────────────────────────────────────────────────
+agent:
+  max_cycles: 20                 # hard stop after N full cycles
+  context_window: 10              # last N Mode-1 thoughts fed as context
+  history_cycles_per_file: 10     # how many cycles are grouped in one history .md file
+  local_summary_check_every: 5    # every N cycles, ask the agent if it wants a new LocalSummary
+  global_summary_every: 10        # force a GlobalSummary update every N cycles
+  cycle_delay_seconds: 5         # wait time between cycles (0 = no delay)
+
+# ── Server (used only with --sendServer) ──────────────────────────────────────
+server:
+  url: "http://freethinkerai.greg-baltus.workers.dev" # url developemment http://127.0.0.1:8787
+  secret: "${SERVER_SECRET}"
+  timeout_seconds: 5
+  inline_retry_delays: [10, 30, 60]   # seconds between Tier-1 retries
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+sessions_dir: "sessions"
+system_prompts_dir: "system_prompts"
